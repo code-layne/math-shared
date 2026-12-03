@@ -126,6 +126,7 @@ the drawn size.
 | `rubric` | no | Rubric path relative to the lesson directory. Default `rubrics/<assignment>-<id>.yaml` |
 | `display` | no | What the key prints when it should differ from `answer`, e.g. a model response for a rubric item |
 | `question` | no | The id of the `\gradedquestion` this item is a part of |
+| `label` | no | How the printed page names the question, e.g. `A1` or `B1 (explain)`. The grading report prints it in place of a name made from the id (`Question 4: part j`). Written to the manifest only when set; keep it identical in the blank and the key |
 
 By default the key prints `short` answers in math mode (`$3/2$`), except
 `check=text`. `choice` answers print as text. `short` and `choice` answers are

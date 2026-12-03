@@ -172,6 +172,7 @@
 \tl_new:N \l__grading_tolerance_tl
 \tl_new:N \l__grading_rubric_tl
 \tl_new:N \l__grading_question_tl
+\tl_new:N \l__grading_label_tl
 \tl_new:N \l__grading_display_tl
 \tl_new:N \l__grading_item_tl
 \bool_new:N \l__grading_display_bool
@@ -189,6 +190,9 @@
     rubric    .tl_set:N = \l__grading_rubric_tl ,
     % The \gradedquestion this item is a part of.
     question  .tl_set:N = \l__grading_question_tl ,
+    % How the printed page names the question, e.g. A1 or B1 (explain); the
+    % grading report prints it instead of a name made from the id.
+    label     .tl_set:N = \l__grading_label_tl ,
     % What the key prints in the box, when it should differ from answer=.
     display   .code:n   = { \tl_set:Nn \l__grading_display_tl {#1}
                             \bool_set_true:N \l__grading_display_bool } ,
@@ -456,6 +460,11 @@
       {
         \__grading_json:V \l__grading_question_tl
         \tl_put_right:Nx \l__grading_item_tl { "question": \l__grading_json_str , }
+      }
+    \tl_if_empty:NF \l__grading_label_tl
+      {
+        \__grading_json:V \l__grading_label_tl
+        \tl_put_right:Nx \l__grading_item_tl { "label": \l__grading_json_str , }
       }
     \__grading_json:V \l__grading_answer_tl
     \tl_put_right:Nx \l__grading_item_tl { "answer": \l__grading_json_str , }

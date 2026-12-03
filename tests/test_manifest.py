@@ -131,6 +131,25 @@ class ManifestTest(unittest.TestCase):
         q = self.build(change=interval)["questions"][1]
         self.assertEqual((q["check"], q["answer"]), ("interval", "(-\\infty ,\\,-1)"))
 
+    def test_label_is_copied_only_when_set(self):
+        def labelled(items):
+            items[0]["label"] = "A1"
+            items[1]["label"] = ""
+        qs = self.build(change=labelled)["questions"]
+        self.assertEqual(qs[0]["label"], "A1")
+        self.assertNotIn("label", qs[1])
+        self.assertNotIn("label", qs[2])
+
+    def test_check_fails_on_label_difference(self):
+        def labelled(items):
+            items[0]["label"] = "A1"
+        def relabelled(items):
+            items[0]["label"] = "A2"
+        blank, _ = manifest.build(self.grading("b.grading", change=labelled))
+        key, _ = manifest.build(self.grading("k.grading", key=True, change=relabelled))
+        errors, _ = manifest.check(blank, key)
+        self.assertTrue(any("label differs" in e for e in errors), errors)
+
     def test_unknown_check_is_an_error(self):
         def bad(items):
             items[1]["check"] = "range"
