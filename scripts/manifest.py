@@ -17,7 +17,7 @@ warns about a missing rubric file and validates each ap-stats group's rubric
 YAML (see validate_ap_stats_rubric).
 
 check compares a blank manifest with its key's and exits 1 if any item's id,
-type, points, answer, check or question differs, any group's scheme, points,
+type, points, answer, check, question or label differs, any group's scheme, points,
 rubric or items differ, or an item or group is missing from either. A moved
 box or a different page count is reported as a warning: the blank's layout is
 the one the scans are aligned to.
@@ -145,6 +145,8 @@ def build(path, course=None, lesson_dir=None):
                                 f"in {lesson_dir}")
         if group is not None:
             q["question"] = group
+        if i.get("label"):
+            q["label"] = i["label"]
         q["page"] = i["page"]
         q["box"] = i["box"]
         questions.append(q)
@@ -290,7 +292,7 @@ def cover_tex(path):
     return "".join(f"\\def\\{k}{{{v}}}" for k, v in defs.items())
 
 
-SAME = ("type", "points", "answer", "check", "question")
+SAME = ("type", "points", "answer", "check", "question", "label")
 GROUP_SAME = ("scheme", "points", "rubric", "items")
 
 
